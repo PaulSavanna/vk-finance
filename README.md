@@ -1,42 +1,42 @@
-# 💰 VK Finance Tracker Bot
+# VK Finance Tracker Bot
 
-Бот для финансового учёта расходов во ВКонтакте.
+A VK (VKontakte) bot for tracking personal expenses.
 
-## Возможности
+## Features
 
-- ➕ Добавление расходов
-- 📁 Категории с эмодзи и бюджетами
-- 📊 Месячная статистика с графиками
-- 📥 Экспорт в Excel
-- 🔍 Поиск по категориям
+- Add expenses
+- Categories with emoji and budgets
+- Monthly statistics with bar charts
+- Excel export
+- Category search
 
-## Установка
+## Setup
 
 ```bash
 pip install -r requirements.txt
 cp .env.example .env
-# Заполни VK_TOKEN
+# Set VK_TOKEN in .env
 python -m bot.main
 ```
 
-## Как добавить расход
+## Adding an Expense
 
-Напиши: `+500 еда обед`
+Type: `+500 food lunch`
 
-Формат: `+сумма категория описание`
+Format: `+amount category description`
 
-## Создание категории
+## Creating a Category
 
-Напиши: `+категория Еда 🍕`
+Type: `+category Food`
 
-## Команды
+## Commands
 
-- `/start` — главное меню
-- `/help` — помощь
+- `/start` — main menu
+- `/help` — help
 
-## Кнопки
+## Buttons
 
-- ➕ Расход — добавить трату
-- 📊 Статистика — за текущий месяц
-- 📁 Категории — управление
-- 📥 Экспорт — скачать Excel
+- Add Expense — add a new expense
+- Statistics — current month stats
+- Categories — manage categories
+- Export — download Excel file

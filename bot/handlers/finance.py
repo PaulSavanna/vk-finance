@@ -3,6 +3,7 @@ from vkbottle.bot import BotLabeler, Message
 from vkbottle import Keyboard, KeyboardButtonColor, Text
 from bot.services.database import Database
 from bot.services.excel import export_to_excel
+from bot.services.validators import validate_amount, validate_category_name
 from bot.models.expense import Category, Expense
 from bot.config import get_settings
 
@@ -175,6 +176,12 @@ async def handle_text(message: Message):
         cat_parts = parts[1].rsplit(maxsplit=1)
         name = cat_parts[0]
         emoji = cat_parts[1] if len(cat_parts) > 1 else "📦"
+
+        name_error = validate_category_name(name)
+        if name_error:
+            await message.answer(name_error)
+            return
+
         category = Category(user_id=user_id, name=name, emoji=emoji)
         await db.add_category(category)
         await message.answer(f"✅ Категория «{emoji} {name}» создана!", keyboard=get_main_menu())
@@ -183,8 +190,13 @@ async def handle_text(message: Message):
     if text.startswith("+") and not text.startswith("+категория"):
         parts = text[1:].split(maxsplit=1)
         try:
-            amount = float(parts[0].replace(",", "."))
-        except (ValueError, IndexError):
+            amount_str = parts[0]
+        except IndexError:
+            return
+
+        amount, amount_error = validate_amount(amount_str)
+        if amount_error:
+            await message.answer(amount_error)
             return
 
         categories = await db.get_categories(user_id)
